@@ -1,6 +1,12 @@
-# Waymo pedestrian safety audit
+# Waymo’s 93% Pedestrian Injury-Crash Claim: Same Seven Crashes, Four Comparisons, Different Estimates
 
-**Aqueelah Emanuel · Handshake project: Verify a Waymo Safety Claim · Data through June 2026**
+**Author:** Aqueelah Emanuel  
+**Program:** Handshake AI Skills Studio  
+**Project:** Verify a Waymo Safety Claim  
+**Completed:** December 2026  
+**Data coverage:** Through June 2026
+
+**Focus areas:** AI safety evaluation, statistical claim verification, benchmark sensitivity, data quality, and evidence-based public policy.
 
 How much of a safety claim depends on the human drivers used for comparison? I held Waymo’s seven crashes constant and changed the benchmark four ways. Across the areas studied, Waymo’s rate of crashes involving a pedestrian and a reported injury was **86.59% to 92.50% lower** than the human-driver benchmark.
 
@@ -9,7 +15,9 @@ How much of a safety claim depends on the human drivers used for comparison? I h
 > **Source data note**  
 > I intentionally left both original CSV files out of this repository. The data come from the [Waymo Safety Impact Data Hub](https://waymo.com/safety/impact/). Download CSV 3 and CSV 4 directly from Waymo to reproduce the analysis. This repository includes my analysis, derived results and file checksums so readers can identify the exact release I used. Later releases may produce different results.
 
-## Questions that shaped my audit
+## Independent investigative questions: Beyond the headline
+
+My approach went beyond reproducing the advertised percentage. I examined how reporting gaps, injury definitions, geographic data quality, and the boundaries of testing evidence could influence the interpretation of an autonomous vehicle safety claim. The following questions document that investigative approach, distinguishing findings supported by the available data from issues requiring additional evidence.
 
 ### 1. How does the human-driver benchmark account for injury crashes never reported to police?
 The human benchmark starts with police-reported crashes. Waymo applies an underreporting adjustment to the any-injury benchmark to estimate missing crashes; those individual incidents are not directly observed. In the pedestrian rows, the adjusted benchmark is about 1.446 times the observed benchmark, with or without street matching. That corresponds to roughly 30.86% implied underreporting in these rows, close to, but not identical to, the 32% figure described in Waymo’s methodology. The files do not establish a pedestrian-specific underreporting rate for D.C.
@@ -25,6 +33,12 @@ A county error can shift records between county totals or change which crashes a
 
 ### 5. What can pre-launch testing tell us, and what belongs in a separate comparison?
 Reviewing pre-launch testing raises a different question: what happened while the system was driving, after a safety driver took over, or only in a simulation? Those are distinct types of evidence and should not be added to this rider-only benchmark. Waymo’s [pre-launch Phoenix study](https://waymo.com/research/waymo-public-road-safety-performance-data/) distinguishes 18 actual collisions or minor contacts from 29 simulated contacts. A [2019 California DMV filing](https://www.dmv.ca.gov/portal/file/waymo-collision-report-february-10-2019-pdf/) separately documents contact after a test driver took over.
+
+### 6. How sensitive is the advertised reduction to the choice of human-driver benchmark?
+Holding the seven Waymo crashes constant, I compared four benchmark configurations. The estimated reduction ranged from 86.59% to 92.50%, demonstrating that the comparison methodology matters even when the underlying Waymo crash count does not change.
+
+### 7. Can the published results support a prediction about pedestrian safety in Washington, D.C.?
+The available comparisons describe the areas studied and use vehicle miles as the denominator. They do not establish individual pedestrian risk or forecast outcomes in Washington, D.C. Local applicability requires additional evidence.
 
 ## What changes when the benchmark changes?
 
